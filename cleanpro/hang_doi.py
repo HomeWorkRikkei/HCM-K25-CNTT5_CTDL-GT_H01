@@ -69,4 +69,21 @@ class LinkedQueue:
         """PHA 2 (Mục 4.6). Đơn giặt có mã đơn giặt value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
         # PHA_2
-        pass
+        prev, cur = None, self.head
+        while cur is not None and cur.value != value:
+            prev, cur = cur, cur.next
+
+        if cur is None:
+            return False
+
+        # Bước 2: gỡ node
+        if prev is None:
+            self.head = cur.next
+        else:
+            prev.next = cur.next
+
+        if cur is self.tail:
+            self.tail = prev
+
+        self._size -= 1
+        return True
